@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f2ee">
+<title>Soft Days — 2027 Planner</title>
+<style>
+:root{--bg:#f7f3ef;--paper:#fffdfa;--ink:#494747;--muted:#96908e;--rose:#e9c9c5;--sage:#d5e0d4;--lilac:#ded8eb;--butter:#f2e6bf;--line:#eee7e1;--accent:#b9817c;--shadow:0 8px 28px rgba(83,66,59,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:90px}
+header{padding:26px 20px 15px;max-width:760px;margin:auto} .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+h1{font-family:Georgia,serif;font-weight:400;font-size:34px;margin:4px 0 3px;letter-spacing:-.7px} .sub{color:var(--muted);font-size:13px}
+main{max-width:760px;margin:auto;padding:0 15px}.topline{display:flex;justify-content:space-between;align-items:center;margin:8px 4px 15px}.progress{font-size:12px;color:var(--muted)}
+.progressbar{height:7px;background:#ebe5df;border-radius:9px;overflow:hidden;margin-top:6px;width:120px}.progressbar span{display:block;height:100%;background:var(--accent);width:0%;border-radius:9px}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,253,250,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;gap:3px;align-items:center;padding:5px 7px;min-width:54px}nav button b{font-size:19px;font-weight:400}nav button.active{color:var(--accent)}
+.page{display:none}.page.active{display:block}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0;box-shadow:var(--shadow)}
+h2{font:400 23px Georgia,serif;margin:0 0 12px}h3{font-size:14px;font-weight:600;margin:0 0 10px}
+.row{display:flex;gap:9px;align-items:center}.between{justify-content:space-between}.muted{color:var(--muted);font-size:12px}
+input,textarea,select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px;width:100%;outline:none}textarea{min-height:90px;resize:vertical}
+button{font:inherit;cursor:pointer}.pill{border:0;border-radius:99px;background:var(--rose);color:#554746;padding:9px 14px;font-size:12px}.soft{background:#f4eeea;border:1px solid var(--line);border-radius:12px;padding:9px 12px;color:var(--ink)}
+.datebar{display:flex;gap:8px;align-items:center}.datebar input{max-width:165px}.task{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input[type=checkbox],.habit input[type=checkbox]{width:19px;height:19px;accent-color:#b9817c;margin:2px 0 0;flex:none}.task.done .tasktext{text-decoration:line-through;color:#aaa}.tasktext{flex:1;overflow-wrap:anywhere}.delete{border:0;background:none;color:#b5aaa5;font-size:18px;padding:0 4px}
+.addrow{display:flex;gap:8px;margin-top:12px}.addrow input{min-width:0}.sectionlabel{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);margin:18px 2px 8px}
+.weekgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.daycol{background:#faf7f3;border-radius:12px;padding:7px 4px;min-height:125px}.daycol .dow{text-align:center;color:var(--muted);font-size:10px}.daycol .num{text-align:center;font-weight:600;margin:3px 0 8px}.daycol textarea{font-size:10px;min-height:70px;padding:5px;border:0;background:transparent;line-height:1.35}
+.habit{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}.habit:last-child{border:0}.habitname{flex:1}.habitdays{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}.habitdays label{text-align:center;font-size:10px;color:var(--muted)}.habitdays input{display:block;margin:5px auto;width:18px;height:18px;accent-color:#b9817c}
+.goal{padding:13px;border-radius:14px;margin:9px 0;background:#f7f1ed}.goal:nth-child(2n){background:#f0f3ed}.goal:nth-child(3n){background:#f2eff7}.goal textarea{background:transparent;border:0;padding:4px 0;min-height:55px}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{padding:15px;border-radius:15px;background:#f4eeea}.stat:nth-child(2){background:#edf2eb}.stat:nth-child(3){background:#f1eef7}.stat:nth-child(4){background:#f7f0dc}.big{font:30px Georgia,serif}.small{font-size:11px;color:var(--muted)}
+.monthstrip{display:flex;gap:7px;overflow:auto;padding:3px 0 10px}.monthstrip button{white-space:nowrap;border:1px solid var(--line);background:#fffdfa;border-radius:99px;padding:8px 12px;font-size:12px}.monthstrip button.selected{background:var(--rose);border-color:var(--rose)}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:25px 0}
+@media(min-width:600px){body{padding-bottom:25px}nav{position:sticky;top:0;bottom:auto;max-width:760px;margin:auto;border:1px solid var(--line);border-radius:16px}header{padding-top:35px}.weekgrid{gap:8px}.daycol{padding:10px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">your little space to grow</div><h1>Soft Days <span style="color:#c48f89">2027</span></h1><div class="sub">A gentle plan for a year that feels like yours.</div></header>
+<main>
+<div class="topline"><div><div class="eyebrow">2027 progress</div><div class="progressbar"><span id="overallbar"></span></div></div><div class="progress" id="overalltext">0 boxes ticked</div></div>
+
+<section class="page active" id="day">
+ <div class="card">
+  <div class="row between"><h2>Your day</h2><span class="muted">DAILY PAGE</span></div>
+  <div class="datebar"><button class="soft" id="prevday">‹</button><input type="date" id="daydate" min="2027-01-01" max="2027-12-31"><button class="soft" id="nextday">›</button></div>
+  <div class="sectionlabel">Today's focus</div><input id="focus" placeholder="What matters most today?">
+  <div class="sectionlabel">To do</div><div id="daytasks"></div><div class="addrow"><input id="newtask" placeholder="Add a task…"><button class="pill" id="addtask">Add</button></div>
+  <div class="sectionlabel">A little note to yourself</div><textarea id="daynote" placeholder="Thoughts, reminders, gratitude…"></textarea>
+ </div>
+</section>
+
+<section class="page" id="week">
+ <div class="card">
+  <div class="row between"><h2>Your week</h2><span class="muted">WEEKLY VIEW</span></div>
+  <div class="row between"><button class="soft" id="prevweek">‹ Previous</button><span class="muted" id="weeklabel"></span><button class="soft" id="nextweek">Next ›</button></div>
+  <div class="sectionlabel">Seven little pages</div><div class="weekgrid" id="weekgrid"></div>
+  <div class="sectionlabel">Weekly priorities</div><textarea id="weekpriorities" placeholder="Three things you want to make room for…"></textarea>
+  <div class="sectionlabel">Weekly reflection</div><textarea id="weekreflection" placeholder="What went well? What would you like to adjust?"></textarea>
+ </div>
+</section>
+
+<section class="page" id="habits">
+ <div class="card">
+  <div class="row between"><h2>Habit garden</h2><span class="muted">BUILD GENTLY</span></div>
+  <div class="muted">Choose habits that support you. Tick each day you complete one.</div>
+  <div class="addrow"><input id="newhabit" placeholder="A habit to grow…"><button class="pill" id="addhabit">Add</button></div>
+  <div class="sectionlabel">Your habits</div><div id="habitlist"></div>
+  <div class="sectionlabel">Month</div><div class="monthstrip" id="monthstrip"></div>
+  <div class="muted" id="habitmonthlabel"></div>
+ </div>
+</section>
+
+<section class="page" id="goals">
+ <div class="card">
+  <div class="row between"><h2>2027 intentions</h2><span class="muted">THE BIG PICTURE</span></div>
+  <p class="muted">Give your goals a direction, then break them into small next steps.</p>
+  <div id="goallist"></div>
+ </div>
+</section>
+
+<section class="page" id="count">
+ <div class="card">
+  <h2>Your year, counted</h2><p class="muted">Every tick is a small promise you kept. Counted across your daily tasks and habits.</p>
+  <div class="statgrid">
+   <div class="stat"><div class="big" id="totalcount">0</div><div class="small">TOTAL BOXES TICKED</div></div>
+   <div class="stat"><div class="big" id="taskcount">0</div><div class="small">DAILY TASKS DONE</div></div>
+   <div class="stat"><div class="big" id="habitcount">0</div><div class="small">HABIT DAYS DONE</div></div>
+   <div class="stat"><div class="big" id="goalcount">0</div><div class="small">GOALS MARKED COMPLETE</div></div>
+  </div>
+  <div class="sectionlabel">A note for the year</div><textarea id="yearnote" placeholder="What do you want to remember about 2027?"></textarea>
+  <div class="sectionlabel">Your data</div><div class="row"><button class="soft" id="export">Export my planner</button><button class="soft" id="importbtn">Import backup</button><input type="file" id="importfile" accept="application/json" hidden></div>
+  <p class="muted">Your planner is saved in this browser on this device. Export a backup occasionally so you can keep a copy.</p>
+ </div>
+</section>
+<footer>soft progress is still progress · 2027</footer>
+</main>
+<nav>
+<button class="active" data-page="day"><b>☼</b>Day</button><button data-page="week"><b>▦</b>Week</button><button data-page="habits"><b>✿</b>Habits</button><button data-page="goals"><b>☆</b>Goals</button><button data-page="count"><b>♡</b>Count</button>
+</nav>
+<script>
+const KEY='soft-days-2027-v1';
+const blank=()=>({days:{},weeks:{},habits:[],habitTicks:{},goals:['Learning & career','Health & energy','Faith & inner life','Creativity & hobbies','Money & independence','People & experiences'].map(x=>({title:x,detail:'',done:false})),yearnote:''});
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){data=blank()}
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(data));updateCounts()};
+const $=id=>document.getElementById(id);
+const iso=d=>{let x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+const parse=s=>new Date(s+'T12:00:00');
+let currentDay='2027-01-01',weekStart=new Date('2027-01-04T12:00:00'),habitMonth=0;
+function dayObj(k){return data.days[k]||(data.days[k]={tasks:[],focus:'',note:''})}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='week')renderWeek();if(id==='habits')renderHabits();if(id==='goals')renderGoals();updateCounts()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function renderDay(){ $('daydate').value=currentDay;let d=dayObj(currentDay);$('focus').value=d.focus||'';$('daynote').value=d.note||'';renderTasks()}
+function renderTasks(){let d=dayObj(currentDay);$('daytasks').innerHTML='';d.tasks.forEach((t,i)=>{let el=document.createElement('div');el.className='task'+(t.done?' done':'');let cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=()=>{t.done=cb.checked;save();renderTasks()};let tx=document.createElement('div');tx.className='tasktext';tx.textContent=t.text;let del=document.createElement('button');del.className='delete';del.textContent='×';del.onclick=()=>{d.tasks.splice(i,1);save();renderTasks()};el.append(cb,tx,del);$('daytasks').append(el)})}
+$('daydate').onchange=e=>{currentDay=e.target.value||'2027-01-01';renderDay()};
+$('prevday').onclick=()=>shiftDay(-1);$('nextday').onclick=()=>shiftDay(1);
+function shiftDay(n){let d=parse(currentDay);d.setDate(d.getDate()+n);if(d.getFullYear()===2027){currentDay=iso(d);renderDay()}}
+$('focus').oninput=e=>{dayObj(currentDay).focus=e.target.value;save()};
+$('daynote').oninput=e=>{dayObj(currentDay).note=e.target.value;save()};
+function addTask(){let v=$('newtask').value.trim();if(!v)return;dayObj(currentDay).tasks.push({text:v,done:false});$('newtask').value='';save();renderTasks()}
+$('addtask').onclick=addTask;$('newtask').onkeydown=e=>{if(e.key==='Enter')addTask()};
+function monday(d){let x=new Date(d);let day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);x.setHours(12,0,0,0);return x}
+function weekKey(){return iso(weekStart)}
+function renderWeek(){let end=new Date(weekStart);end.setDate(end.getDate()+6);$('weeklabel').textContent=`${weekStart.toLocaleDateString(undefined,{month:'short',day:'numeric'})} – ${end.toLocaleDateString(undefined,{month:'short',day:'numeric'})}`;let key=weekKey(),w=data.weeks[key]||(data.weeks[key]={notes:Array(7).fill(''),priorities:'',reflection:''});let grid=$('weekgrid');grid.innerHTML='';for(let i=0;i<7;i++){let d=new Date(weekStart);d.setDate(d.getDate()+i);let col=document.createElement('div');col.className='daycol';let dow=document.createElement('div');dow.className='dow';dow.textContent=d.toLocaleDateString(undefined,{weekday:'short'});let num=document.createElement('div');num.className='num';num.textContent=d.getDate();let ta=document.createElement('textarea');ta.placeholder='Plan…';ta.value=w.notes[i]||'';ta.oninput=()=>{w.notes[i]=ta.value;save()};col.append(dow,num,ta);grid.append(col)}$('weekpriorities').value=w.priorities||'';$('weekreflection').value=w.reflection||'';$('weekpriorities').oninput=e=>{w.priorities=e.target.value;save()};$('weekreflection').oninput=e=>{w.reflection=e.target.value;save()}}
+$('prevweek').onclick=()=>{weekStart.setDate(weekStart.getDate()-7);renderWeek()};$('nextweek').onclick=()=>{weekStart.setDate(weekStart.getDate()+7);renderWeek()};
+$('newhabit').onkeydown=e=>{if(e.key==='Enter')addHabit()};$('addhabit').onclick=addHabit;
+function addHabit(){let v=$('newhabit').value.trim();if(!v)return;data.habits.push(v);$('newhabit').value='';save();renderHabits()}
+function renderHabits(){let strip=$('monthstrip');strip.innerHTML='';'January February March April May June July August September October November December'.split(' ').forEach((m,i)=>{let b=document.createElement('button');b.textContent=m.slice(0,3);b.className=i===habitMonth?'selected':'';b.onclick=()=>{habitMonth=i;renderHabits()};strip.append(b)});$('habitmonthlabel').textContent=new Date(2027,habitMonth,1).toLocaleDateString(undefined,{month:'long',year:'numeric'});let list=$('habitlist');list.innerHTML='';data.habits.forEach((h,i)=>{let wrap=document.createElement('div');let head=document.createElement('div');head.className='habit';let name=document.createElement('div');name.className='habitname';name.textContent=h;let del=document.createElement('button');del.className='delete';del.textContent='×';del.title='Delete habit';del.onclick=()=>{if(confirm('Delete this habit and its check-ins?')){data.habits.splice(i,1);Object.keys(data.habitTicks).forEach(k=>delete data.habitTicks[k][i]);save();renderHabits()}};head.append(name,del);let days=document.createElement('div');days.className='habitdays';let count=new Date(2027,habitMonth+1,0).getDate();for(let d=1;d<=count;d++){let date=`2027-${String(habitMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;let lab=document.createElement('label');lab.textContent=d;let cb=document.createElement('input');cb.type='checkbox';cb.checked=!!(data.habitTicks[date]&&data.habitTicks[date][i]);cb.onchange=()=>{data.habitTicks[date]||(data.habitTicks[date]={});data.habitTicks[date][i]=cb.checked;save()};lab.append(cb);days.append(lab)}wrap.append(head,days);list.append(wrap)})}
+function renderGoals(){let list=$('goallist');list.innerHTML='';data.goals.forEach((g,i)=>{let el=document.createElement('div');el.className='goal';let row=document.createElement('div');row.className='row';let cb=document.createElement('input');cb.type='checkbox';cb.checked=g.done;cb.style.width='19px';cb.style.accentColor='#b9817c';cb.onchange=()=>{g.done=cb.checked;save()};let title=document.createElement('input');title.value=g.title;title.style.fontWeight='600';title.style.background='transparent';title.oninput=()=>{g.title=title.value;save()};row.append(cb,title);let ta=document.createElement('textarea');ta.placeholder='What does this goal mean to you? Add milestones or next steps…';ta.value=g.detail;ta.oninput=()=>{g.detail=ta.value;save()};el.append(row,ta);list.append(el)});let add=document.createElement('button');add.className='pill';add.textContent='+ Add a goal';add.onclick=()=>{data.goals.push({title:'New goal',detail:'',done:false});save();renderGoals()};list.append(add)}
+function updateCounts(){let tasks=Object.values(data.days).flatMap(d=>d.tasks||[]);let taskDone=tasks.filter(t=>t.done).length;let habitDone=Object.values(data.habitTicks).reduce((n,day)=>n+Object.values(day).filter(Boolean).length,0);let goalDone=data.goals.filter(g=>g.done).length;let total=taskDone+habitDone+goalDone;let all=tasks.length+Object.values(data.habitTicks).reduce((n,d)=>n+Object.keys(d).length,0)+data.goals.length;$('totalcount').textContent=total;$('taskcount').textContent=taskDone;$('habitcount').textContent=habitDone;$('goalcount').textContent=goalDone;$('overalltext').textContent=`${total} boxes ticked`;$('overallbar').style.width=(all?Math.round(total/all*100):0)+'%'}
+$('yearnote').value=data.yearnote||'';$('yearnote').oninput=e=>{data.yearnote=e.target.value;save()};
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='soft-days-2027-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importbtn').onclick=()=>$('importfile').click();$('importfile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.days||!x.goals)throw Error();data=x;save();renderDay();renderWeek();renderHabits();renderGoals();$('yearnote').value=data.yearnote||'';alert('Backup imported.')}catch(err){alert('That file does not look like a Soft Days backup.')}e.target.value=''};
+currentDay='2027-01-01';weekStart=monday(parse(currentDay));renderDay();renderWeek();renderHabits();renderGoals();updateCounts();
+</script>
+</body></html>
